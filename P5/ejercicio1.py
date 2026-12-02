@@ -51,6 +51,11 @@ def math_operation(
         return None
 
 
+def potencia(base: float, exponente: int) -> float:
+    """Eleva la base al exponente."""
+    return base ** exponente
+
+
 if __name__ == "__main__":
     math_operation(add, 5, 3)
     math_operation(subtract, 10, 4)
@@ -59,3 +64,4 @@ if __name__ == "__main__":
     math_operation(divide, 10, 0)
     math_operation(add, 1, 2, 3, 4, 5)
     math_operation(divide, 15, b=3)
+    math_operation(potencia, 2, 3)

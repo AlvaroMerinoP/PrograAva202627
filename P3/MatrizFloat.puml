@@ -15,6 +15,7 @@ class MatrizFloat {
     + existe() : bool
     + introducir() : None
     + mostrar() : None
+    + transponer() : None
     + sumar_matrices(otra_matriz : MatrizFloat) : MatrizFloat
     + restar_matrices(otra_matriz : MatrizFloat) : MatrizFloat
 }

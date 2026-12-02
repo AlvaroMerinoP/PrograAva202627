@@ -24,7 +24,8 @@ de NumPy. Los atributos de instancia son protegidos: `_matriz`, `_nfil` y `_ncol
 Las entradas numéricas incorrectas se vuelven a solicitar. Los decimales admiten
 punto o coma; se rechazan valores no finitos y valores fuera del rango float32.
 Si las dimensiones son inválidas, se informa del error y se conserva la matriz
-anterior. La opción 7, Ctrl+C o el fin de la entrada terminan el programa.
+anterior. La opción 7 transpone la matriz actual, actualiza sus dimensiones
+y la muestra. La opción 8, Ctrl+C o el fin de la entrada terminan el programa.
 
 ## UML
 

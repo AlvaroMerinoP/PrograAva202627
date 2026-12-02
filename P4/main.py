@@ -101,6 +101,14 @@ def main() -> None:
         "Combinar registros diarios",
         "Salir",
     ]
+    personas = [
+        [Empleado("Ana", 30), Cliente("Luis", 25, dni="123A")],
+        [Cliente("Eva", 40, dni="456B"), Empleado("Pablo", 35)],
+    ]
+    for fila in personas:
+        for persona in fila:
+            persona.visualizar()
+
     while True:
         try:
             print("\nRegistro diario de recepción")

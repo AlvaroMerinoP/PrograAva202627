@@ -102,6 +102,16 @@ class MatrizFloat:
         print(f"Dimensiones: {self._nfil} fila(s) x {self._ncol} columna(s)")
         print(self._matriz)
 
+    def transponer(self) -> None:
+        """Transpone la matriz actual y la muestra."""
+        if not self.existe():
+            print("La matriz no está creada.")
+            return
+
+        self._matriz = np.transpose(self._matriz)
+        self._nfil, self._ncol = self._matriz.shape
+        self.mostrar()
+
     def sumar_matrices(self, otra_matriz: MatrizFloat) -> MatrizFloat:
         """Devuelve una suma nueva sin modificar los operandos.
 
@@ -210,6 +220,7 @@ def main() -> None:
         "Introducir matriz",
         "Mostrar matriz",
         "Operaciones con matrices",
+        "Transponer matriz",
         "Terminar",
     ]
     while True:
@@ -236,6 +247,8 @@ def main() -> None:
                 matriz.mostrar()
             elif opcion == 6:
                 operaciones_matrices(matriz)
+            elif opcion == 7:
+                matriz.transponer()
             else:
                 print("Programa terminado.")
                 return

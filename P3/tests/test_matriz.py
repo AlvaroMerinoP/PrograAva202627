@@ -156,7 +156,7 @@ class TestConsola(unittest.TestCase):
             crear_menu([])
 
     def test_main_controla_errores_y_conserva_matriz(self):
-        entradas = ["5", "4", "6", "3", "1", "1", "0", "5", "6", "1", "2", "2", "3", "7"]
+        entradas = ["5", "4", "6", "3", "1", "1", "0", "5", "6", "1", "2", "2", "3", "8"]
         salida = io.StringIO()
         with patch("builtins.input", side_effect=entradas), redirect_stdout(salida):
             main()
@@ -165,6 +165,22 @@ class TestConsola(unittest.TestCase):
         self.assertIn("debe ser positivo", texto)
         self.assertIn("[[1.]]", texto)
         self.assertIn("La segunda matriz debe tener las mismas dimensiones", texto)
+        self.assertIn("Programa terminado.", texto)
+
+    def test_transponer_desde_menu_y_guardar_resultado(self):
+        entradas = [
+            "7",  # Aún no hay matriz.
+            "2", "2", "3",  # Construir una matriz de 2 x 3.
+            "4", "1", "2", "3", "4", "5", "6",
+            "7", "5", "8",  # Transponer, volver a mostrar y salir.
+        ]
+        salida = io.StringIO()
+        with patch("builtins.input", side_effect=entradas), redirect_stdout(salida):
+            main()
+        texto = salida.getvalue()
+        self.assertIn("La matriz no está creada.", texto)
+        self.assertEqual(texto.count("Dimensiones: 3 fila(s) x 2 columna(s)"), 2)
+        self.assertEqual(texto.count("[[1. 4.]\n [2. 5.]\n [3. 6.]]"), 2)
         self.assertIn("Programa terminado.", texto)
 
     def test_main_interrupciones(self):
@@ -182,7 +198,7 @@ class TestConsola(unittest.TestCase):
             "2", "1", "2", "0.5", "4", "3",  # Resta: [1, -6]; volver.
             "5",  # La matriz original sigue siendo [1.5, -2].
             "2", "2", "1", "4", "3", "4", "5",  # Matriz 2D.
-            "3", "2", "5", "7",  # Identidad y terminar.
+            "3", "2", "5", "8",  # Identidad y terminar.
         ]
         programa = Path(__file__).resolve().parents[1] / "matriz.py"
         proceso = subprocess.run(
