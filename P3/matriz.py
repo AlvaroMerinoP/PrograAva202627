@@ -107,10 +107,11 @@ class MatrizFloat:
         if not self.existe():
             print("La matriz no está creada.")
             return
-
-        self._matriz = np.transpose(self._matriz)
-        self._nfil, self._ncol = self._matriz.shape
-        self.mostrar()
+        matriz2 = MatrizFloat()
+        matriz2._matriz = np.transpose(self._matriz)
+        matriz2._nfil, matriz2._ncol = matriz2._ncol, matriz2._nfil
+        
+        matriz2.mostrar()
 
     def sumar_matrices(self, otra_matriz: MatrizFloat) -> MatrizFloat:
         """Devuelve una suma nueva sin modificar los operandos.

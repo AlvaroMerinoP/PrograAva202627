@@ -17,20 +17,16 @@ def mostrar_libros(libros: list[Book], mensaje_vacio: str) -> None:
 def main() -> None:
     """Ejecuta las operaciones del menú hasta que el usuario sale."""
     biblioteca = Library()
-    libro = Book("El Quijote", "Cervantes", "libro001")
-    ana = User("Ana", "usuario1")
-    luis = User("Luis", "usuario2")
-    biblioteca.agregar_libro(libro)
-    biblioteca.registrar_usuario(ana)
-    biblioteca.registrar_usuario(luis)
-    for usuario in (ana, luis):
-        try:
-            biblioteca.prestar_libro(libro.isbn, usuario.id)
-        except ValueError:
-            print(False)
-        else:
-            print(True)
+    libro1 = Book("quijo", "cervantes", bibli)
+    libro2 = Book("1984", "George Orwell", biblioteca)
+    Ana = User("ana", 09088773)
+    biblioteca.agregar_libro(libro1)
+    biblioteca.agregar_libro(libro2)
+    biblioteca.registrar_usuario(Ana)
+    mostrar_libros(biblioteca.libro1)
+        
 
+    
     opciones = [
         "Añadir libro",
         "Eliminar libro",
